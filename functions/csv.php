@@ -9,11 +9,11 @@ function exportCsv(string $filename, array $headers, array $rows): void{
     $safeName .= '_' .date('Y-m-d_His') . '.csv';
     
     header('Content-Type: text/csv;charset=utf-8');
-    header('Content-Disposiotion: attachment; filename="'.$safeName.'"');
+    header('Content-Disposition: attachment; filename="'.$safeName.'"');
     header('Pragma: no cache');
     header('Expires:0');
 
-    $out = fopen('php://output','w')
+    $out = fopen('php://output','w');
 
     fwrite($out, "\xEF\xBB\xBF");
 
@@ -22,7 +22,7 @@ function exportCsv(string $filename, array $headers, array $rows): void{
     foreach ($rows as $row){
         fputcsv($out, array_values($row));
     }
-
+ASDASDASD
     fclose($out);
 
     exit;

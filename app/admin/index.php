@@ -56,6 +56,46 @@ elseif ($section === 'user-sessions') {
 
 }
 
+if($action==='export'){
+    if($section=== 'activity-logs'){
+
+    $stmt = $pdo->query("
+        SELECT *
+        FROM activity_logs
+        ORDER BY activity_log_created_at DESC
+    
+    ");
+
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    logActivity(
+        $pdo,
+        $_SESSION['user_id'],
+        $_SESSION['user_email'],
+        'export_activity_logs',
+        'success'
+    );
+
+    exportCsv(
+        'activity_logs',
+        [
+            'Record Id', 
+            'User ID', 
+            'User Email', 
+            'Action', 
+            'Status', 
+            'IP Address', 
+            'User Agent', 
+            'Date and Time'
+
+        ],
+        $rows
+    );
+    }
+}
+
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -79,9 +119,14 @@ elseif ($section === 'user-sessions') {
     <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-    
+    <h4>Activity Logs</h4>
+        <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
+
     
     <?php if ($section === 'activity-logs'): ?>
+        
+
+
     <div class="table-responsive">
         <table class="table table-striped-columns">
             
