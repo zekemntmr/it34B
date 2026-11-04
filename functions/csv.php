@@ -21,8 +21,8 @@ function exportCsv(string $filename, array $headers, array $rows): void{
 
     foreach ($rows as $row){
         fputcsv($out, array_values($row));
-    }
-ASDASDASD
+    };
+
     fclose($out);
 
     exit;
