@@ -96,10 +96,10 @@ if($action==='export'){
     if($section === 'user-sessions'){
         $stmt = $pdo->query("
         SELECT 
-            us.session_id,
+            us.sessions_id,
             us.user_id,
             u.user_username,
-            u.user.email,
+            u.user_email,
             u.user_role,
             us.session_start,
             us.session_end,
@@ -181,10 +181,11 @@ if($action==='export'){
 
 
     <div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
     <h4>Activity Logs</h4>
-        <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
+    <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+    
+        
 
     
     <?php if ($section === 'activity-logs'): ?>
@@ -237,7 +238,7 @@ if($action==='export'){
     <?php if ($section === 'user-sessions'): ?>
     
         <h4>User Sessions
-            <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
+            <a href="index.php?section=user-sessions&amp;action=export">Export CSV</a>
 
         </h4>
 

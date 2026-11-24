@@ -11,10 +11,12 @@ $error='';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
+    requireCsrftoken();
+
     $login = trim($_POST['login'] ?? '' );
     $password = $_POST['password'] ?? '';
 
-    requireCsrftoken();
+    
 
     $error = 'Invalid Login Credentials';
 
