@@ -178,11 +178,10 @@ if($action==='export'){
         <a href="index.php?section=activity-logs" class="">Activity Logs </a>
         <a href="index.php?section=user-sessions" class="">User Sessions </a>
     </nav>
-
+    
 
     <div class="container mt-4">
-    <h4>Activity Logs</h4>
-    <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
+    
     <div class="d-flex justify-content-between align-items-center mb-4">
     
         
@@ -193,6 +192,8 @@ if($action==='export'){
 
 
     <div class="table-responsive">
+    <h4>Activity Logs</h4>
+    <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
         <table class="table table-striped-columns">
             
 
