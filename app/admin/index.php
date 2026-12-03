@@ -38,7 +38,7 @@ elseif ($section === 'user-sessions') {
 // User Sessions Query
     $stmt = $pdo->query("
         SELECT
-            us.sessions_id,
+            us.session_id,
             us.user_id,
             u.user_username,
             u.user_email,
@@ -96,7 +96,7 @@ if($action==='export'){
     if($section === 'user-sessions'){
         $stmt = $pdo->query("
         SELECT 
-            us.sessions_id,
+            us.session_id,
             us.user_id,
             u.user_username,
             u.user_email,

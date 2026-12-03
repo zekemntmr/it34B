@@ -29,9 +29,9 @@ function startUserSession($pdo)
         'user_id' => $user_id
     ]);
 
-    $_SESSION['sessions_id'] = $pdo->lastInsertId();
+    $_SESSION['session_id'] = $pdo->lastInsertId();
 
-    return $_SESSION['sessions_id'];
+    return $_SESSION['session_id'];
 }
 
 // End User session
@@ -63,7 +63,7 @@ function endUserSession($pdo){
 // Check if user is already logged in
 function hasActiveUserSession($pdo,$user_id){
     $stmt= $pdo->prepare("
-        SELECT sessions_id
+        SELECT session_id
         FROM user_sessions
         WHERE user_id = :user_id
         AND session_end IS NULL
